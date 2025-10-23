@@ -1,0 +1,11 @@
+# Ignore build artifacts
+build/
+*.o
+*.out
+*.exe
+
+# Ignore VSCode specific files
+.vscode/
+
+# Ignore temporary files from compilers
+**/tmp/
