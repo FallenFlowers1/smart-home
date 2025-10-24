@@ -12,12 +12,12 @@ class UserManager
 public:
 UserManager()=default;
 ~UserManager()=default;
-bool registerUser(RegisterRequest & info);
-bool loginUser(LoginRequest& info);
-bool recoverPassword(UpdatePasswordRequest& info);
-bool ForgotPassword(ForgetRequest& info);
-bool RegistrationVerification(RegisterIdentifyRequest& info);
-bool ForgotPasswordIdentify(ForgetRequestIdenty &info);
+ServiceResult registerUser(RegisterRequest & info);
+ServiceResult loginUser(LoginRequest& info);
+ServiceResult recoverPassword(UpdatePasswordRequest& info);
+ServiceResult ForgotPassword(ForgetRequest& info);
+ServiceResult RegistrationVerification(RegisterIdentifyRequest& info);
+ServiceResult ForgotPasswordIdentify(ForgetRequestIdenty &info);
 
 private:
 

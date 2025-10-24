@@ -14,6 +14,10 @@ public:
     bool userExists(const string &username);
     bool UpdatePassword(const string& username, const string& newPassword);
     bool DeleteData(const string& username);
+
+    // --- Device Management ---
+    bool insertDevice(const std::string& deviceId, const std::string& deviceName, const std::string& type, int roomId);
+    bool deviceExists(const std::string& deviceId);
 private:
 
 MYSQL *conn;

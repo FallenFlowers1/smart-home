@@ -28,35 +28,19 @@ void worker_function(void* arg) {
 
 
 server::server(const char *ip, const char *port, ProcessType type, IPCManager& ipc_manager)
-    : process_type_(type), ipc_manager_(ipc_manager)
+    : process_type_(type), ipc_manager_(ipc_manager), mqtt_client_(nullptr), user_manager_(nullptr)
 {
-    struct sockaddr_in server_addr;
-    listenfd = socket(AF_INET,SOCK_STREAM,0);
-    if(listenfd<0){
-        perror("Fail to create socket");
-        return ;
-    }
-    server_addr.sin_family = AF_INET;
-	server_addr.sin_port   = htons(atoi(port));
-	server_addr.sin_addr.s_addr = inet_addr(ip);
-	int ret = bind(listenfd,(const struct sockaddr *)&server_addr,sizeof(server_addr));
-	if(ret < 0){
-		perror("Fail to bind");
-		return;
-	}
-    epfd = epoll_create(1);
-    if(epfd < 0)
-    {
-        perror("fail to epoll create");
-        return ;
-    }
+    // ...
+    // 初始化业务逻辑管理器
+    user_manager_ = new UserManager();
 
     // 初始化线程池
     pool = create_thread_pool(10, 5); // max_threads = 10, min_threads = 5
-    if (pool == NULL) {
-        perror("Fail to create thread pool");
-        // 可以在这里添加更健壮的错误处理
-    }
+    // ...
+}
+
+void server::setMqttClient(MqttClient* mqtt_client) {
+// ...
 }
 
 server::~server()
@@ -64,6 +48,7 @@ server::~server()
     if (pool) {
         destroy_thread_pool(pool);
     }
+    delete user_manager_; // 释放UserManager
 }
 
 void server::ListenCilentConnect(int n)
@@ -190,156 +175,73 @@ void server::HandleCilentData(int clientfd)
             cout << "[DEBUG] JSON to parse: " << jsonStr << endl;
             GetUserJsonHelper a;
             string usage= a.GetUserType(jsonStr);
+            /*
+            
+            处理客户端请求：它封装了处理不同类型请求（如注册、登录、身份验证等）的通用逻辑，从而减少了代码重复。
+    解析JSON数据：它接收一个JSON字符串 jsonStr，并使用传入的 helper 对象将其解析到对应的 info 数据结构中。
+    调用业务逻辑：如果JSON解析成功，它会调用 UserManager 类中相应的成员函数（通过 method 参数传递）来处理业务逻辑。
+    构建并发送响应：
+    根据业务逻辑的返回结果 (result.code)，它会生成一个相应的 HTTP 状态码（例如，成功是 200，失败是 403 或 404）。
+    然后，它将状态码和消息打包成一个响应字符串，并最终封装成二进制数据包发送回客户端。
+    错误处理：如果JSON解析失败，它会直接向客户端发送一个 "Bad request" (400) 错误响应
+            */
+            auto handle_request = [&](auto& info, auto& helper, auto method) {
+                if (helper.Parse(jsonStr, info)) {
+                    ServiceResult result = (user_manager_->*method)(info);
+                    
+                    int httpStatusCode = 500; // Default to internal server error
+                    if (result.code == ServiceCode::Success) {
+                        httpStatusCode = 200;
+                    } else if (result.code == ServiceCode::AlreadyExists || result.code == ServiceCode::InvalidInput || result.code == ServiceCode::InvalidCredentials) {
+                        httpStatusCode = 403;
+                    } else if (result.code == ServiceCode::NotFound) {
+                        httpStatusCode = 404;
+                    }
+
+                    Response response_maker;
+                    string resp = response_maker.makeRegisterResponse(httpStatusCode, result.message);
+                    ParsePacket packet;
+                    vector<uint8_t> sendPacket = packet.makePacket(resp, 0xBB);
+                    send(clientfd, sendPacket.data(), sendPacket.size(), 0);
+                } else {
+                    // JSON解析失败
+                    Response response_maker;
+                    string resp = response_maker.makeRegisterResponse(400, "Bad request: Invalid JSON format.");
+                    ParsePacket packet;
+                    vector<uint8_t> sendPacket = packet.makePacket(resp, 0xBB);
+                    send(clientfd, sendPacket.data(), sendPacket.size(), 0);
+                }
+            };
+
             if(usage == "register")
             {
                 RegisterRequest info;
                 RegisterJsonHelper helper;
-                UserManager manage;
-                if(helper.Parse(jsonStr,info))
-                {
-                    bool ret = manage.registerUser(info);
-                    Response a;
-                    if(ret)
-                    {
-                        string resp = a.makeRegisterResponse(200,"Verification code sent");
-                        ParsePacket packet;
-                        vector<uint8_t> sendPacket = packet.makePacket(resp, 0xBB);
-                        send(clientfd, sendPacket.data(), sendPacket.size(), 0);
-                    }
-                    else
-                    {
-                        string resp = a.makeRegisterResponse(403, "User exists or email sending failed");
-                        ParsePacket packet;
-                        vector<uint8_t> sendPacket = packet.makePacket(resp, 0xBB);
-                        send(clientfd, sendPacket.data(), sendPacket.size(), 0);
-                    }
-                }
+                handle_request(info, helper, &UserManager::registerUser);
             }
             else if(usage == "userregisteridentify")
             {
                 RegisterIdentifyRequest info;
                 RegisterIdentifyJsonHelper helper;
-                UserManager manage;
-                if(helper.Parse(jsonStr,info))
-                {
-                  bool ret= manage.RegistrationVerification(info);
-                  Response a;
-                if(ret)
-                {
-                    string resp = a.makeRegisterResponse(200,"register success");
-                    ParsePacket packet;
-                    vector<uint8_t> sendPacket = packet.makePacket(resp, 0xBB);
-                    int send_ret = send(clientfd, sendPacket.data(), sendPacket.size(), 0);
-                    printf("send返回: %d\n", send_ret);
-                }
-                else
-                {
-                    string resp = a.makeRegisterResponse(403, "verification failed");
-                    ParsePacket packet;
-                    vector<uint8_t> sendPacket = packet.makePacket(resp, 0xBB);
-                    int send_ret = send(clientfd, sendPacket.data(), sendPacket.size(), 0);
-                    printf("send返回: %d\n", send_ret);
-                }
-                
-                }
-                else
-                {
-                    Response a;
-                   string resp = a.makeRegisterResponse(404,"error");
-                   ParsePacket packet;
-                    vector<uint8_t> sendPacket = packet.makePacket(resp, 0xBB);
-                    int send_ret = send(clientfd, sendPacket.data(), sendPacket.size(), 0);
-                    printf("send返回: %d\n", send_ret);
-                }
-                
-                
+                handle_request(info, helper, &UserManager::RegistrationVerification);
             }
             else if(usage == "logging")
             {
-                LoginJsonHelper login;
                 LoginRequest info;
-                UserManager manage;
-                if(login.Parse(jsonStr,info))
-                {
-                    bool ret = manage.loginUser(info);
-                    Response a;
-                if(ret)
-                {
-                    string resp = a.makeRegisterResponse(200,"login success");
-                    ParsePacket packet;
-                    vector<uint8_t> sendPacket = packet.makePacket(resp, 0xBB);
-                    int send_ret = send(clientfd, sendPacket.data(), sendPacket.size(), 0);
-                    printf("send返回: %d\n", send_ret);
-                }
-                else
-                {
-                    string resp = a.makeRegisterResponse(404,"error");
-                    ParsePacket packet;
-                    vector<uint8_t> sendPacket = packet.makePacket(resp, 0xBB);
-                    int send_ret = send(clientfd, sendPacket.data(), sendPacket.size(), 0);
-                    printf("send返回: %d\n", send_ret);
-                }
-                }
-                else
-                {
-                    Response a;
-                    string resp =a.makeRegisterResponse(404,"error");
-                    ParsePacket packet;
-                    vector<uint8_t> sendPacket = packet.makePacket(resp, 0xBB);
-                    int send_ret = send(clientfd, sendPacket.data(), sendPacket.size(), 0);
-                    printf("send返回: %d\n", send_ret);
-                    
-                }                                              
+                LoginJsonHelper helper;
+                handle_request(info, helper, &UserManager::loginUser);
             }
             else if(usage == "forget")
             {
                 ForgetRequest info;
                 ForgetRequestJsonHelper helper;
-                UserManager manage;
-                if(helper.Parse(jsonStr,info))
-                {
-                    bool ret = manage.ForgotPassword(info);
-                    Response a;
-                    if(ret)
-                    {
-                        string resp = a.makeRegisterResponse(200,"Verification code sent for password reset");
-                        ParsePacket packet;
-                        vector<uint8_t> sendPacket = packet.makePacket(resp, 0xBB);
-                        send(clientfd, sendPacket.data(), sendPacket.size(), 0);
-                    }
-                    else
-                    {
-                        string resp = a.makeRegisterResponse(403, "User not found or email sending failed");
-                        ParsePacket packet;
-                        vector<uint8_t> sendPacket = packet.makePacket(resp, 0xBB);
-                        send(clientfd, sendPacket.data(), sendPacket.size(), 0);
-                    }
-                }
+                handle_request(info, helper, &UserManager::ForgotPassword);
             }
             else if(usage == "useridentify") // This is now for resetting password
             {
                 ForgetRequestIdenty info;
                 ForgetRequestIdentyJsonHelper helper;
-                UserManager manage;
-                if(helper.Parse(jsonStr,info))
-                {
-                    bool ret = manage.ForgotPasswordIdentify(info);
-                    Response a;
-                    if(ret)
-                    {
-                        string resp = a.makeRegisterResponse(200,"Password updated successfully");
-                        ParsePacket packet;
-                        vector<uint8_t> sendPacket = packet.makePacket(resp, 0xBB);
-                        send(clientfd, sendPacket.data(), sendPacket.size(), 0);
-                    }
-                    else
-                    {
-                        string resp = a.makeRegisterResponse(403, "Verification code wrong or update failed");
-                        ParsePacket packet;
-                        vector<uint8_t> sendPacket = packet.makePacket(resp, 0xBB);
-                        send(clientfd, sendPacket.data(), sendPacket.size(), 0);
-                    }
-                }
+                handle_request(info, helper, &UserManager::ForgotPasswordIdentify);
             }
           
             

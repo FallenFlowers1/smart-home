@@ -13,6 +13,7 @@ add_executable(server_main
     src/Email.cpp
     src/sql.cpp
     src/HttpServer.cpp
+    src/MqttClient.cpp
 )
 
 target_include_directories(server_main PUBLIC
@@ -20,19 +21,28 @@ target_include_directories(server_main PUBLIC
 )
 
 find_package(CURL REQUIRED)
-target_link_libraries(server_main PRIVATE CURL::libcurl)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(MYSQL REQUIRED mysqlclient)
-target_link_libraries(server_main PUBLIC mysqlclient)
 
 # ÃÌº”libevent“¿¿µ
 find_package(Libevent REQUIRED)
-target_link_libraries(server_main PRIVATE Libevent::libevent)
+
+# ÃÌº” Mosquitto “¿¿µ
+find_package(Mosquitto REQUIRED)
 
 # ÃÌº”pthreads
 set(THREADS_PREFER_PTHREAD_FLAG ON)
 find_package(Threads REQUIRED)
-target_link_libraries(server_main PRIVATE Threads::Threads)
+target_link_libraries(server_main PRIVATE 
+    Threads::Threads 
+    Libevent::libevent 
+    CURL::libcurl 
+    ${MYSQL_LIBRARIES}
+    ${Mosquitto_LIBRARIES}
+)
+target_include_directories(server_main PRIVATE
+    ${MYSQL_INCLUDE_DIRS}
+)
 
 # ËÆæÁΩÆÁºñËØëÊ®°Âºè
 if(NOT CMAKE_BUILD_TYPE)

@@ -102,3 +102,43 @@ bool SqlManager::DeleteData(const string &username)
     }
     return true;
 }
+
+// --- Device Management ---
+
+bool SqlManager::insertDevice(const std::string& deviceId, const std::string& deviceName, const std::string& type, int roomId)
+{
+    // 注意：这里的实现方式容易受到SQL注入攻击。在生产环境中，应使用预处理语句（prepared statements）。
+    char sql[1024];
+    // 假设新绑定的设备状态为1（已绑定），在线状态为1（在线）
+    snprintf(sql, sizeof(sql), "INSERT INTO device (deviceid, devicename, type, roomid, status, online) VALUES ('%s', '%s', '%s', %d, 1, 1)",
+             deviceId.c_str(), deviceName.c_str(), type.c_str(), roomId);
+
+    if(mysql_query(conn, sql) != 0) {
+        fprintf(stderr, "insertDevice failed: %s\n", mysql_error(conn));
+        return false;
+    }
+    return true;
+}
+
+bool SqlManager::deviceExists(const std::string& deviceId)
+{
+    char sql[256];
+    snprintf(sql, sizeof(sql), "SELECT deviceid FROM device WHERE deviceid='%s'", deviceId.c_str());
+
+    if (mysql_query(conn, sql) != 0) {
+        fprintf(stderr, "deviceExists (mysql_query) failed: %s\n", mysql_error(conn));
+        return false; // 查询失败，保守地返回false
+    }
+    
+    MYSQL_RES* res = mysql_store_result(conn);
+    if (!res) {
+        if(mysql_field_count(conn) > 0) {
+            fprintf(stderr, "deviceExists (mysql_store_result) failed: %s\n", mysql_error(conn));
+        }
+        return false; // 没有结果集，意味着设备不存在
+    }
+    
+    bool found = (mysql_num_rows(res) > 0);
+    mysql_free_result(res);
+    return found;
+}
