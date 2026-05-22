@@ -1,0 +1,438 @@
+/* 摄像头对话框样式 - 橙色科技风格（减少粉色） */
+
+/* 整体对话框背景 - 橙金渐变（科技感） */
+QDialog {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:1,
+        stop:0 #FFD4A3,      /* 左上：金橙色 */
+        stop:0.3 #FFB884,    /* 深橙色 */
+        stop:0.6 #FFA06A,    /* 温暖橙红 */
+        stop:0.85 #FF9B72,   /* 轻珊瑚橙 */
+        stop:1 #FFB8A0       /* 右下：柔和橙粉 */
+    );
+}
+
+/* 所有GroupBox样式 - 玻璃质感 */
+QGroupBox {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(255, 255, 255, 0.15),
+        stop:1 rgba(255, 255, 255, 0.08));
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 16px;
+    margin-top: 15px;
+    padding: 15px;
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    left: 15px;
+    padding: 5px 12px;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 rgba(255, 140, 70, 0.75),     /* 深橙色 */
+        stop:1 rgba(255, 165, 100, 0.75));   /* 金橙色 */
+    color: white;
+    border-radius: 8px;
+    font-weight: bold;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* 视频容器样式 */
+QWidget#videoContainer {
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 12px;
+}
+
+/* 视频显示控件 */
+QVideoWidget {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid rgba(255, 140, 70, 0.6);
+    border-radius: 10px;
+}
+
+/* 按钮样式 - 玻璃质感 */
+QPushButton {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(255, 255, 255, 0.15),
+        stop:1 rgba(255, 255, 255, 0.08));
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 12px;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 20px;
+    min-height: 35px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+QPushButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(255, 255, 255, 0.25),
+        stop:1 rgba(255, 255, 255, 0.15));
+    border: 2px solid rgba(255, 255, 255, 0.9);
+}
+
+QPushButton:pressed {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(255, 255, 255, 0.1),
+        stop:1 rgba(255, 255, 255, 0.2));
+    border: 2px solid rgba(255, 255, 255, 0.7);
+}
+
+QPushButton:disabled {
+    background: rgba(200, 200, 200, 0.15);
+    color: rgba(255, 255, 255, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* 输入框样式 */
+QLineEdit {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: white;
+    font-weight: 500;
+    selection-background-color: rgba(255, 140, 70, 0.5);
+}
+
+QLineEdit:focus {
+    background: rgba(255, 255, 255, 0.25);
+    border: 2px solid rgba(255, 140, 70, 0.8);
+}
+
+QLineEdit:disabled {
+    background: rgba(200, 200, 200, 0.1);
+    color: rgba(255, 255, 255, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+QLineEdit::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* 下拉框样式 */
+QComboBox {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 13px;
+    color: white;
+    font-weight: 500;
+    min-height: 25px;
+}
+
+QComboBox:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+QComboBox:disabled {
+    background: rgba(200, 200, 200, 0.1);
+    color: rgba(255, 255, 255, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+QComboBox::drop-down {
+    border: none;
+    width: 25px;
+}
+
+QComboBox::down-arrow {
+    image: none;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid white;
+    margin-right: 5px;
+}
+
+QComboBox QAbstractItemView {
+    background: rgba(255, 230, 200, 0.95);
+    border: 2px solid rgba(255, 140, 70, 0.5);
+    border-radius: 8px;
+    selection-background-color: rgba(255, 140, 70, 0.6);
+    selection-color: white;
+    color: #333;
+    padding: 5px;
+}
+
+QComboBox QAbstractItemView::item {
+    padding: 8px;
+    border-radius: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background: rgba(255, 140, 70, 0.3);
+}
+
+/* 标签样式 */
+QLabel {
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    background: transparent;
+}
+
+/* 文本框样式 */
+QTextEdit, QPlainTextEdit {
+    background: rgba(255, 255, 255, 0.12);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 12px;
+    color: white;
+    padding: 8px;
+    font-size: 13px;
+    selection-background-color: rgba(255, 140, 70, 0.5);
+}
+
+QTextEdit:focus, QPlainTextEdit:focus {
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 140, 70, 0.8);
+}
+
+/* 滚动条样式 */
+QScrollBar:vertical {
+    background: rgba(255, 255, 255, 0.1);
+    width: 10px;
+    border-radius: 5px;
+    margin: 0px;
+}
+
+QScrollBar::handle:vertical {
+    background: rgba(255, 140, 70, 0.5);
+    border-radius: 5px;
+    min-height: 20px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: rgba(255, 140, 70, 0.7);
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+QScrollBar:horizontal {
+    background: rgba(255, 255, 255, 0.1);
+    height: 10px;
+    border-radius: 5px;
+    margin: 0px;
+}
+
+QScrollBar::handle:horizontal {
+    background: rgba(255, 140, 70, 0.5);
+    border-radius: 5px;
+    min-width: 20px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background: rgba(255, 140, 70, 0.7);
+}
+
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+    width: 0px;
+}
+
+/* 进度条样式 */
+QProgressBar {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    height: 25px;
+}
+
+QProgressBar::chunk {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 rgba(255, 140, 70, 0.85),
+        stop:1 rgba(255, 165, 100, 0.85));
+    border-radius: 6px;
+}
+
+/* 列表样式 */
+QListWidget {
+    background: rgba(255, 255, 255, 0.12);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 12px;
+    color: white;
+    padding: 5px;
+}
+
+QListWidget::item {
+    padding: 8px;
+    border-radius: 6px;
+    color: white;
+}
+
+QListWidget::item:hover {
+    background-color: rgba(255, 140, 70, 0.3);
+}
+
+QListWidget::item:selected {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 rgba(255, 140, 70, 0.6),
+        stop:1 rgba(255, 165, 100, 0.6));
+    color: white;
+}
+
+/* 表格样式 */
+QTableWidget {
+    background: rgba(255, 255, 255, 0.12);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 12px;
+    gridline-color: rgba(255, 255, 255, 0.2);
+    selection-background-color: rgba(255, 140, 70, 0.5);
+    selection-color: white;
+    color: white;
+}
+
+QTableWidget::item {
+    padding: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    color: white;
+}
+
+QTableWidget::item:hover {
+    background-color: rgba(255, 140, 70, 0.25);
+}
+
+QTableWidget::item:selected {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 rgba(255, 140, 70, 0.6),
+        stop:1 rgba(255, 165, 100, 0.6));
+    color: white;
+}
+
+/* 表头样式 */
+QHeaderView::section {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 rgba(255, 140, 70, 0.7),
+        stop:1 rgba(255, 165, 100, 0.7));
+    color: white;
+    padding: 10px;
+    border: none;
+    font-weight: bold;
+    font-size: 13px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+QHeaderView::section:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 rgba(255, 140, 70, 0.85),
+        stop:1 rgba(255, 165, 100, 0.85));
+}
+
+/* 复选框样式 */
+QCheckBox {
+    color: white;
+    font-size: 13px;
+    font-weight: 500;
+    spacing: 8px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+QCheckBox::indicator {
+    width: 18px;
+    height: 18px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 4px;
+}
+
+QCheckBox::indicator:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.9);
+}
+
+QCheckBox::indicator:checked {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 rgba(255, 140, 70, 0.8),
+        stop:1 rgba(255, 165, 100, 0.8));
+    border: 2px solid white;
+}
+
+/* 单选框样式 */
+QRadioButton {
+    color: white;
+    font-size: 13px;
+    font-weight: 500;
+    spacing: 8px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+QRadioButton::indicator {
+    width: 18px;
+    height: 18px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 9px;
+}
+
+QRadioButton::indicator:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.9);
+}
+
+QRadioButton::indicator:checked {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 rgba(255, 140, 70, 0.8),
+        stop:1 rgba(255, 165, 100, 0.8));
+    border: 2px solid white;
+}
+
+/* 状态栏 */
+QStatusBar {
+    background: transparent;
+    color: white;
+    font-size: 12px;
+}
+
+/* 消息框 */
+QMessageBox {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:1,
+        stop:0 #FFD4A3,
+        stop:0.5 #FFB884,
+        stop:1 #FFB8A0
+    );
+}
+
+QMessageBox QLabel {
+    color: white;
+    font-size: 14px;
+}
+
+QMessageBox QPushButton {
+    min-width: 80px;
+}
+
+/* 特定按钮样式（如果需要） */
+QPushButton#btnStartCamera {
+    /* 继承通用按钮样式 */
+}
+
+QPushButton#btnStopCamera {
+    /* 继承通用按钮样式 */
+}
+
+QPushButton#btnStartRecord {
+    /* 继承通用按钮样式 */
+}
+
+QPushButton#btnStartStream {
+    /* 继承通用按钮样式 */
+}
+
+QPushButton#btnStopStream {
+    /* 继承通用按钮样式 */
+}
+

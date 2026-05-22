@@ -1,11 +1,65 @@
-# Ignore build artifacts
+# 编译产物
 build/
 *.o
-*.out
-*.exe
+*.obj
+*.so
+*.a
+server_main
+x64/
+*/x64/
+test_aes_encryption
+test_mock_database
 
-# Ignore VSCode specific files
+# 配置文件（包含敏感信息）
+config.json
+
+# 日志文件
+logs/
+*.log
+
+# 临时文件
+*.tmp
+*.swp
+*.swo
+*~
+.DS_Store
+
+# IDE配置
 .vscode/
+.idea/
+*.code-workspace
 
-# Ignore temporary files from compilers
-**/tmp/
+# 数据库相关
+*.sql.backup
+*.db
+
+# 密钥文件
+*.key
+*.pem
+*.crt
+
+# 人脸数据
+face_data/
+*.face
+
+# CMake缓存
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# 调试文件
+core
+vgcore.*
+*.dSYM/
+
+# 大型模型文件（超过GitHub限制，需单独下载）
+models/face_recognizer.sta
+
+# Claude Code 工作树
+.claude/
+
+# 环境变量
+.env
+.env.local

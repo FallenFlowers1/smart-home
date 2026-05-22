@@ -66,7 +66,8 @@ void MqttClient::loop_stop() {
 }
 //回调函数，rc是连接结果码
 void MqttClient::on_connect_callback(struct mosquitto* mosq, void* userdata, int rc) {
-    MqttClient* client = static_cast<MqttClient*>(userdata);
+    (void)mosq; // 标记未使用的参数
+    (void)userdata; // 标记未使用的参数
     if (rc == 0) {
         std::cout << "Connected to MQTT Broker!" << std::endl;
         // 连接成功后，可以由 Application 决定要订阅什么，而不是在这里硬编码
@@ -83,6 +84,7 @@ qos: 消息的服务质量等级。
 retain: 一个布尔值，指示这是否是一条保留消息。
 */
 void MqttClient::on_message_callback(struct mosquitto* mosq, void* userdata, const struct mosquitto_message* message) {
+    (void)mosq; // 标记未使用的参数
     if (message->payloadlen) {
         // 将 userdata 转换为 MqttClient 实例
         MqttClient* client = static_cast<MqttClient*>(userdata);
@@ -100,6 +102,8 @@ void MqttClient::on_message_callback(struct mosquitto* mosq, void* userdata, con
 }
 //用来告诉你订阅成功了
 void MqttClient::on_subscribe_callback(struct mosquitto* mosq, void* userdata, int mid, int qos_count, const int* granted_qos) {
+    (void)mosq;     // 标记未使用的参数
+    (void)userdata; // 标记未使用的参数
     std::cout << "Subscribed (mid: " << mid << ") with QoS " << granted_qos[0];
     for (int i = 1; i < qos_count; i++) {
         std::cout << ", " << granted_qos[i];

@@ -26,7 +26,7 @@ TCPServer::~TCPServer() {
 void TCPServer::set_non_blocking(int fd) {
     int ret = fcntl(fd, F_SETFL, O_NONBLOCK);
     if (ret < 0) {
-        perror("Fail to set non-blocking");
+        perror("设置非阻塞模式失败");
     }
 }
 
@@ -34,7 +34,7 @@ bool TCPServer::init(const char* ip, const char* port) {
     struct sockaddr_in server_addr;
     listenfd_ = socket(AF_INET, SOCK_STREAM, 0);
     if (listenfd_ < 0) {
-        perror("Fail to create socket");
+        perror("创建socket失败");
         return false;
     }
 
@@ -44,7 +44,7 @@ bool TCPServer::init(const char* ip, const char* port) {
 
     int ret = bind(listenfd_, (const struct sockaddr*)&server_addr, sizeof(server_addr));
     if (ret < 0) {
-        perror("Fail to bind");
+        perror("绑定地址失败");
         close(listenfd_);
         listenfd_ = -1;
         return false;
@@ -52,7 +52,7 @@ bool TCPServer::init(const char* ip, const char* port) {
 
     epfd_ = epoll_create(1);
     if (epfd_ < 0) {
-        perror("fail to epoll create");
+        perror("创建epoll失败");
         close(listenfd_);
         listenfd_ = -1;
         return false;
@@ -64,7 +64,7 @@ bool TCPServer::init(const char* ip, const char* port) {
 void TCPServer::start_listening(int backlog) {
     int ret = listen(listenfd_, backlog);
     if (ret < 0) {
-        perror("Fail to listen");
+        perror("监听失败");
         return;
     }
 
@@ -73,11 +73,11 @@ void TCPServer::start_listening(int backlog) {
     event.data.fd = listenfd_;
     ret = epoll_ctl(epfd_, EPOLL_CTL_ADD, listenfd_, &event);
     if (ret < 0) {
-        perror("Fail to epoll_ctl ADD listenfd");
+        perror("epoll添加监听fd失败");
         return;
     }
 
-    printf("Server started. Listening for connections...\n");
+    printf("服务器已启动，正在监听连接...\n");
 
     while (true) { // In a real app, you'd have a way to stop this loop gracefully
         struct epoll_event events[10];
@@ -85,7 +85,7 @@ void TCPServer::start_listening(int backlog) {
 
         if (n < 0) {
             if (errno == EINTR) continue; // Interrupted by a signal, safe to continue
-            perror("Fail to epoll wait");
+            perror("epoll等待失败");
             return;
         }
 
@@ -104,20 +104,20 @@ void TCPServer::handle_new_connection() {
     socklen_t addrlen = sizeof(client_addr);
     int clientfd = accept(listenfd_, (struct sockaddr*)&client_addr, &addrlen);
     if (clientfd < 0) {
-        perror("Fail to accept");
+        perror("接受连接失败");
         return;
     }
 
     set_non_blocking(clientfd);
 
-    printf("New connection from client ip: %s, port: %d\n", inet_ntoa(client_addr.sin_addr), ntohs(client_addr.sin_port));
+    printf("新客户端连接 IP: %s, 端口: %d\n", inet_ntoa(client_addr.sin_addr), ntohs(client_addr.sin_port));
 
     struct epoll_event event;
     event.events = EPOLLIN | EPOLLET | EPOLLRDHUP;
     event.data.fd = clientfd;
     int ret = epoll_ctl(epfd_, EPOLL_CTL_ADD, clientfd, &event);
     if (ret < 0) {
-        perror("Fail to epoll_ctl ADD clientfd");
+        perror("epoll添加客户端fd失败");
         close(clientfd);
         return;
     }
@@ -145,7 +145,7 @@ void TCPServer::handle_client_data(int clientfd) {
         }
     } else if (bytes == 0) {
         // 客户端断开连接
-        printf("Client %d disconnected.\n", clientfd);
+        printf("客户端 %d 已断开连接\n", clientfd);
         app_->on_client_disconnected(clientfd);
         epoll_ctl(epfd_, EPOLL_CTL_DEL, clientfd, NULL);
         close(clientfd);
@@ -153,7 +153,7 @@ void TCPServer::handle_client_data(int clientfd) {
     } else {
         // 真正的错误
         if (errno != EAGAIN && errno != EWOULDBLOCK) {
-            perror("recv error");
+            perror("接收数据出错");
             app_->on_client_disconnected(clientfd);
             epoll_ctl(epfd_, EPOLL_CTL_DEL, clientfd, NULL);
             close(clientfd);

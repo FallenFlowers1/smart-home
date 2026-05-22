@@ -1,0 +1,149 @@
+/* ע����������� */
+RegisterWidget {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #E8E8FF, stop:0.5 #E0F0FF, stop:1 #E0FFFF);
+}
+
+/* ������ʽ */
+#label_title {
+    font-size: 32px;
+    font-weight: bold;
+    color: #7BC8E8;
+    qproperty-alignment: AlignCenter;
+}
+
+/* �������ʽ */
+#lineEdit_email, #lineEdit_account, #lineEdit_password, 
+#lineEdit_confirmPassword {
+    background-color: rgba(255, 255, 255, 0.85);
+    border: 2px solid transparent;
+    border-radius: 20px;
+    padding: 12px 20px;
+    min-height: 40px;
+    font-size: 16px;
+    color: #333333;
+}
+
+/* ��֤�������  */
+#lineEdit_verificationCode {
+    background-color: rgba(255, 255, 255, 0.85);
+    border: 2px solid transparent;
+    border-radius: 15px;        /* ��С��Բ�� */
+    padding: 8px 15px;          /* ��С���ڱ߾� */
+    min-height: 35px;            /* ��С�ĸ߶� */
+    font-size: 14px;            /* ��С������ */
+    color: #333333;
+}
+
+
+/* �����ռλ����ʽ */
+#lineEdit_email::placeholder, #lineEdit_account::placeholder, 
+#lineEdit_password::placeholder, #lineEdit_confirmPassword::placeholder, 
+#lineEdit_verificationCode::placeholder {
+    color: #AAAAAA;
+    font-size: 16px;
+}
+
+/* �������ͣЧ�� */
+#lineEdit_email:hover, #lineEdit_account:hover, 
+#lineEdit_password:hover, #lineEdit_confirmPassword:hover, 
+#lineEdit_verificationCode:hover {
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 2px solid #A8D8F0;
+}
+
+/* ����򽹵�Ч�� */
+#lineEdit_email:focus, #lineEdit_account:focus, 
+#lineEdit_password:focus, #lineEdit_confirmPassword:focus, 
+#lineEdit_verificationCode:focus {
+    background-color: rgba(255, 255, 255, 1);
+    border: 2px solid #7BC8E8;
+    box-shadow: 0 0 10px rgba(123, 200, 232, 0.3);
+}
+
+/* ��ȡ��֤�밴ť��ʽ */
+#btn_getCode {
+    background-color: #7BC8E8;
+    color: white;
+    border: none;
+    border-radius: 15px;         /* ��С��Բ�� */
+    min-height: 35px;            /* ��С�ĸ߶� */
+    font-size: 14px;            /* ��С������ */
+    font-weight: bold;
+    min-width: 100px;           /* ������С���� */
+}
+
+#btn_getCode:hover {
+    background-color: #A8D8F0;
+}
+
+#btn_getCode:pressed {
+    background-color: #5BA8C8;
+}
+
+#btn_getCode:disabled {
+    background-color: #CCCCCC;
+    color: #999999;
+}
+
+#toolBtn_register {
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #7BC8E8;
+    border: 2px solid transparent;
+    border-radius: 25px;
+    min-width: 50px;
+    max-width: 50px;
+    min-height: 50px;
+    max-height: 50px;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 0px;
+    margin-right: 20px;
+}
+
+#toolBtn_register:hover {
+    background-color: #D5E8F2;
+    border: 2px solid #A8D8F0;
+}
+
+#toolBtn_register:pressed {
+    background-color: #A8D8F0;
+    border: 2px solid #7BC8E8;
+}
+
+/* ���ص�¼��ť��ʽ - ��ɫ���� */
+#toolBtn_returnLogin {
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #7BC8E8;
+    border: 2px solid transparent;
+    border-radius: 25px;
+    min-width: 50px;
+    max-width: 50px;
+    min-height: 50px;
+    max-height: 50px;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 0px;
+    margin-left: 20px;
+}
+
+#toolBtn_returnLogin:hover {
+    background-color: #D5E8F2;
+    border: 2px solid #A8D8F0;
+}
+
+#toolBtn_returnLogin:pressed {
+    background-color: #A8D8F0;
+    border: 2px solid #7BC8E8;
+}
+
+/* 按钮下方的文字标签 */
+#label_register, #label_returnLogin, #label, #label_2 {
+    background: transparent;
+    color: #7BC8E8;
+    font-size: 12px;
+    font-weight: bold;
+    qproperty-alignment: AlignCenter;
+}
+
+

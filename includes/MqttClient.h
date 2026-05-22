@@ -5,7 +5,9 @@
 #include <string>
 #include <iostream>
 #include <vector>
-#include "Application.h" // 前向声明
+
+// 前向声明，避免循环依赖
+class Application;
 
 class MqttClient {
 public:

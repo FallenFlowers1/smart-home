@@ -1,0 +1,186 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="源文件">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="头文件">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="资源文件">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="表单文件">
+      <UniqueIdentifier>{99349809-55BA-4b9d-BF79-8FDBB0286EB3}</UniqueIdentifier>
+      <Extensions>ui</Extensions>
+    </Filter>
+    <Filter Include="样式表文件">
+      <UniqueIdentifier>{8C4A7FE3-C5A9-4892-BA9E-127C8B4FA91D}</UniqueIdentifier>
+      <Extensions>qss;css</Extensions>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Device.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="DevieceCard.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="ForgotPasswordWidget.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="MainWidget.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="NetworkManager.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="RegisterWidget.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="LoginWidget.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="main.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="TempHumidityChartDialog.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="CameraDialog.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="FFmpegManager.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="ModbusProtocol.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="FingerprintDevice.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="FingerprintDialog.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="SeefaFaceClient.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="FaceRecognitionDevice.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="FaceRecognitionDialog.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="DeviceScanDialog.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="TempHumidityGauge.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Device.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="resource.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="ModbusProtocol.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="SmartHomeClient.rc">
+      <Filter>资源文件</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="LoginWidget.h">
+      <Filter>头文件</Filter>
+    </QtMoc>
+    <QtMoc Include="NetworkManager.h">
+      <Filter>头文件</Filter>
+    </QtMoc>
+    <QtMoc Include="RegisterWidget.h">
+      <Filter>头文件</Filter>
+    </QtMoc>
+    <QtMoc Include="ForgotPasswordWidget.h">
+      <Filter>头文件</Filter>
+    </QtMoc>
+    <QtMoc Include="MainWidget.h">
+      <Filter>头文件</Filter>
+    </QtMoc>
+    <QtMoc Include="DevieceCard.h">
+      <Filter>头文件</Filter>
+    </QtMoc>
+    <QtMoc Include="TempHumidityChartDialog.h">
+      <Filter>头文件</Filter>
+    </QtMoc>
+    <QtMoc Include="CameraDialog.h">
+      <Filter>头文件</Filter>
+    </QtMoc>
+    <QtMoc Include="FFmpegManager.h">
+      <Filter>头文件</Filter>
+    </QtMoc>
+    <QtMoc Include="FingerprintDevice.h">
+      <Filter>头文件</Filter>
+    </QtMoc>
+    <QtMoc Include="FingerprintDialog.h">
+      <Filter>头文件</Filter>
+    </QtMoc>
+    <QtMoc Include="DeviceScanDialog.h">
+      <Filter>头文件</Filter>
+    </QtMoc>
+    <QtMoc Include="SeefaFaceClient.h">
+      <Filter>头文件</Filter>
+    </QtMoc>
+    <QtMoc Include="FaceRecognitionDialog.h">
+      <Filter>头文件</Filter>
+    </QtMoc>
+    <QtMoc Include="FaceRecognitionDevice.h">
+      <Filter>头文件</Filter>
+    </QtMoc>
+    <QtMoc Include="TempHumidityGauge.h">
+      <Filter>头文件</Filter>
+    </QtMoc>
+  </ItemGroup>
+  <ItemGroup>
+    <QtRcc Include="resources.qrc">
+      <Filter>资源文件</Filter>
+    </QtRcc>
+  </ItemGroup>
+  <ItemGroup>
+    <QtUic Include="ForgotPasswordWidget.ui">
+      <Filter>表单文件</Filter>
+    </QtUic>
+    <QtUic Include="LoginWidget.ui">
+      <Filter>表单文件</Filter>
+    </QtUic>
+    <QtUic Include="MainWidget.ui">
+      <Filter>表单文件</Filter>
+    </QtUic>
+    <QtUic Include="RegisterWidget.ui">
+      <Filter>表单文件</Filter>
+    </QtUic>
+    <QtUic Include="CameraDialog.ui">
+      <Filter>表单文件</Filter>
+    </QtUic>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ForgotPassword_style.qss">
+      <Filter>样式表文件</Filter>
+    </None>
+    <None Include="main_style.qss">
+      <Filter>样式表文件</Filter>
+    </None>
+    <None Include="register_style.qss">
+      <Filter>样式表文件</Filter>
+    </None>
+    <None Include="style.qss">
+      <Filter>样式表文件</Filter>
+    </None>
+  </ItemGroup>
+</Project>

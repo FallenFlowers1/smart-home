@@ -1,0 +1,42 @@
+{
+  "database": {
+    "host": "127.0.0.1",
+    "port": 3306,
+    "user": "root",
+    "password": "your_password_here",
+    "database": "smart_home"
+  },
+  "tcp_server": {
+    "host": "0.0.0.0",
+    "port": "8888"
+  },
+  "mqtt": {
+    "host": "127.0.0.1",
+    "port": 1883,
+    "client_id": "smart_home_server"
+  },
+  "security": {
+    "aes_key": "a1b2c3d4e5f6789012345678abcdef01234567890abcdef1234567890abcdef",
+    "enable_encryption": true
+  },
+  "email": {
+    "smtp_server": "smtp.qq.com",
+    "smtp_port": 465,
+    "username": "your_email@qq.com",
+    "password": "your_smtp_authorization_code",
+    "from_name": "SmartHome Server"
+  },
+  "face_recognition": {
+    "model_path": "./models",
+    "enable": true
+  },
+  "thread_pool": {
+    "worker_count": 4
+  },
+  "logging": {
+    "level": "info",
+    "log_to_file": true,
+    "log_file_path": "./logs/server.log"
+  }
+}
+

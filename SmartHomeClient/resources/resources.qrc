@@ -1,0 +1,31 @@
+<RCC>
+    <!-- 样式表资源 -->
+    <qresource prefix="/styles">
+        <file>styles/login_style.qss</file>
+        <file>styles/register_style.qss</file>
+        <file>styles/ForgotPassword_style.qss</file>
+        <file>styles/main_style.qss</file>
+        <file>styles/face_recognition_style.qss</file>
+    </qresource>
+    
+    <!-- 图片资源 -->
+    <qresource prefix="/images">
+        <file>images/house.png</file>
+        <file>images/Profile.png</file>
+        <file>images/Profile2.png</file>
+        <file>images/temp_hum_icon.png</file>
+        <file>images/unknown_icon.png</file>
+        <file>images/ac_icon_off.png</file>
+        <file>images/ac_icon_on.png</file>
+        <file>images/ac_icon.png</file>
+        <file>images/camera_icon_off.png</file>
+        <file>images/camera_icon_on.png</file>
+        <file>images/camera_icon.png</file>
+        <file>images/light_icon_off.png</file>
+        <file>images/light_icon_on.png</file>
+        <file>images/light_icon.png</file>
+        <file>images/fan_icon_off.png</file>
+        <file>images/fan_icon_on.png</file>
+        <file>images/1.png</file>
+    </qresource>
+</RCC>

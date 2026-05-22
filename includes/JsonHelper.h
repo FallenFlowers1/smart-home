@@ -5,11 +5,14 @@ using namespace std;
 #include "protocol.h"
 
 
-// ע��/ͨ����Ӧ��
+// 注册/通用响应类
 class Response {
 public:
-   
-     string makeRegisterResponse(int code, const string& error);
+    // 旧的方法（可以保留或删除）
+    string makeRegisterResponse(int code, const string& error);
+    
+    // 新的通用响应方法
+    string makeResponse(const ServiceResult& result);
 };
 
 // ��ȡ�û��������͸�����
@@ -55,6 +58,12 @@ public:
 class ForgetRequestIdentyJsonHelper {
 public:
      bool Parse(const string& jsonStr, ForgetRequestIdenty& info);
+};
+
+// 设备控制请求解析器
+class DeviceControlJsonHelper {
+public:
+     bool Parse(const string& jsonStr, DeviceControlRequest& info);
 };
 
 #endif

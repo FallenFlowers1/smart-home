@@ -1,0 +1,95 @@
+/* 主窗口 - 渐变背景 */
+LoginWidget {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:1,
+        stop:0 #FFE5F0,      /* 浅粉色 */
+        stop:0.5 #E5F0FF,    /* 浅蓝色 */
+        stop:1 #E5FFF5       /* 浅绿色 */
+    );
+}
+
+/* Logo标题 */
+#label_title {
+    font-size: 32px;
+    font-weight: bold;
+    /*color: #7BC8C8;*/
+    color:#7BC8E8;
+    qproperty-alignment: AlignCenter;
+}
+
+/*白色圆角框 */
+#lineEdit_account, #lineEdit_password {
+    background-color: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 20px;
+    padding: 15px 20px;
+    font-size: 14px;
+    color: #333333;
+    min-height: 50px;
+}
+
+/* 输入框的文字颜色 浅灰色 */
+#lineEdit_account::placeholder, #lineEdit_password::placeholder {
+    color: #AAAAAA;
+}
+
+/* 输入框悬停状态 - 淡蓝色边框 */
+#lineEdit_account:hover, #lineEdit_password:hover {
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 2px solid #A8D8F0;                    /* 淡蓝色 */
+}
+
+/* 输入框被选中时变青绿色*/
+#lineEdit_account:focus, #lineEdit_password:focus {
+    background-color: rgba(255, 255, 255, 1);
+    border: 2px solid #7BC8E8;                     /* 蓝 */
+    box-shadow: 0 0 12px rgba(123, 200, 232, 0.4); 
+}
+
+/* 登录按钮 - 蓝色圆角 */
+#btn_login {
+    background-color: #7BC8E8;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 25px;
+    min-height: 50px;
+}
+
+/* 登录按钮 - 悬停效果 */
+#btn_login:hover {
+    background-color:  #A8D8F0;
+}
+
+/* 登录按钮 - 按下效果 */
+#btn_login:pressed {
+    background-color:#5BA8C8;
+}
+
+/* 注册和忘记密码圆形样式 */
+#toolBtn_register, #toolBtn_forget {
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 2px solid transparent;
+    border-radius: 25px;            /* 圆形 */
+    color:#7BC8E8;
+    font-size: 12px;
+    min-width: 50px;
+    max-width: 50px;
+    min-height: 50px;
+    max-height: 50px;
+    padding: 0px;
+}
+
+/* 注册和忘记密码 - 悬停效果 蓝色*/
+#toolBtn_register:hover, #toolBtn_forget:hover {
+   background-color:  #D5E8F2;  
+   border: 2px solid #A8D8F0;
+}
+
+/* 注册和忘记密码 - 按下效果 蓝色*/
+#toolBtn_register:pressed, #toolBtn_forget:pressed {
+   background-color: #A8D8F0; 
+   border: 2px solid #7BC8E8;
+}
+

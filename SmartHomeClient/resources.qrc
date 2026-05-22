@@ -1,0 +1,42 @@
+<RCC>
+    <qresource prefix="/LoginWidget">
+        <file>style.qss</file>
+    </qresource>
+    <qresource prefix="/images">
+        <file>Images/house.png</file>
+        <file>Images/Profile.png</file>
+        <file>Images/temp_hum_icon.png</file>
+        <file>Images/unknown_icon.png</file>
+        <file>Images/ac_icon_off.png</file>
+        <file>Images/ac_icon_on.png</file>
+        <file>Images/camera_icon_off.png</file>
+        <file>Images/camera_icon_on.png</file>
+        <file>Images/light_icon_off.png</file>
+        <file>Images/light_icon_on.png</file>
+        <file>Images/1.png</file>
+        <file>Images/fan_icon_off.png</file>
+        <file>Images/fan_icon_on.png</file>
+        <file>Images/Profile2.png</file>
+        <file>Images/house2.png</file>
+        <file>Images/register.png</file>
+        <file>Images/forget.png</file>
+    </qresource>
+    <qresource prefix="/RegisterWidget">
+        <file>register_style.qss</file>
+    </qresource>
+    <qresource prefix="/ForgotPasswordWidget">
+        <file>ForgotPassword_style.qss</file>
+    </qresource>
+    <qresource prefix="/MainWidget">
+        <file>main_style.qss</file>
+    </qresource>
+    <qresource prefix="/FaceWidget">
+        <file>resources/styles/face_recognition_style.qss</file>
+    </qresource>
+    <qresource prefix="/FingerprintDialog">
+        <file>resources/styles/fingerprint_style.qss</file>
+    </qresource>
+    <qresource prefix="/CameraDialog">
+        <file>resources/styles/camera_style.qss</file>
+    </qresource>
+</RCC>

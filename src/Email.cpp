@@ -1,4 +1,5 @@
 #include "Email.h"
+#include "Config.h"
 #include <regex>
 #include <string.h> // For memcpy
 
@@ -47,19 +48,22 @@ bool EmailUtil::sendVerificationCode(const string &email)
     curl_easy_setopt(curl, CURLOPT_VERBOSE, 1L);
 
     struct curl_slist *recipients = nullptr;
-    // 使用 SMTPS 协议和 465 端口，这是标准的 SSL 加密方式
-    curl_easy_setopt(curl, CURLOPT_URL, "smtps://smtp.qq.com:465");
+    
+    // 从配置文件读取SMTP服务器配置
+    string smtp_url = "smtps://" + Config::EMAIL_SMTP_SERVER + ":" + std::to_string(Config::EMAIL_SMTP_PORT);
+    curl_easy_setopt(curl, CURLOPT_URL, smtp_url.c_str());
     curl_easy_setopt(curl, CURLOPT_USE_SSL, CURLUSESSL_ALL); // 强制使用 SSL
 
-    // 强制使用 AUTH LOGIN 认证方式
+    // QQ邮箱推荐使用 AUTH LOGIN 认证方式
     curl_easy_setopt(curl, CURLOPT_LOGIN_OPTIONS, "AUTH=LOGIN");
 
-    curl_easy_setopt(curl, CURLOPT_MAIL_FROM, "<715783225@qq.com>");
+    string from_addr = "<" + Config::EMAIL_USERNAME + ">";
+    curl_easy_setopt(curl, CURLOPT_MAIL_FROM, from_addr.c_str());
     recipients = curl_slist_append(recipients, ("<" + email + ">").c_str());
     curl_easy_setopt(curl, CURLOPT_MAIL_RCPT, recipients);
 
     string payload = "To: " + email + "\r\n"
-                     "From: 715783225@qq.com\r\n"
+                     "From: " + Config::EMAIL_FROM_NAME + " <" + Config::EMAIL_USERNAME + ">\r\n"
                      "Subject: " + subject + "\r\n"
                      "\r\n"
                      + body + "\r\n";
@@ -72,8 +76,9 @@ bool EmailUtil::sendVerificationCode(const string &email)
     curl_easy_setopt(curl, CURLOPT_READDATA, &upload_ctx);
     curl_easy_setopt(curl, CURLOPT_UPLOAD, 1L);
 
-    curl_easy_setopt(curl, CURLOPT_USERNAME, "715783225@qq.com");
-    curl_easy_setopt(curl, CURLOPT_PASSWORD, "aqjndpmvwyvubcaf");
+    // 从配置文件读取邮箱账号和授权码
+    curl_easy_setopt(curl, CURLOPT_USERNAME, Config::EMAIL_USERNAME.c_str());
+    curl_easy_setopt(curl, CURLOPT_PASSWORD, Config::EMAIL_PASSWORD.c_str());
     curl_easy_setopt(curl, CURLOPT_USE_SSL, CURLUSESSL_ALL);
 
     CURLcode res = curl_easy_perform(curl);

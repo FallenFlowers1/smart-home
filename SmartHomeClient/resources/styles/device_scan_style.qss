@@ -1,0 +1,221 @@
+/* 设备扫描对话框样式 - 橙色科技风格（与其他对话框统一） */
+
+/* 整体对话框背景 - 橙金渐变（科技感） */
+QDialog {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:1,
+        stop:0 #FFD4A3,      /* 左上：金橙色 */
+        stop:0.3 #FFB884,    /* 深橙色 */
+        stop:0.6 #FFA06A,    /* 温暖橙红 */
+        stop:0.85 #FF9B72,   /* 轻珊瑚橙 */
+        stop:1 #FFB8A0       /* 右下：柔和橙粉 */
+    );
+}
+
+/* 标题标签样式 */
+QLabel {
+    background: transparent;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* 设备数量标签 */
+QLabel[accessibleName="countLabel"] {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* 设备列表表格样式 */
+QTableWidget {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(255, 255, 255, 0.15),
+        stop:1 rgba(255, 255, 255, 0.08));
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 12px;
+    color: white;
+    gridline-color: rgba(255, 255, 255, 0.2);
+    font-size: 13px;
+}
+
+/* 表格表头样式 */
+QTableWidget QHeaderView::section {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 rgba(255, 140, 70, 0.75),     /* 深橙色 */
+        stop:1 rgba(255, 165, 100, 0.75));   /* 金橙色 */
+    color: white;
+    padding: 8px;
+    border: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+    font-weight: bold;
+    font-size: 13px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+QTableWidget QHeaderView::section:first {
+    border-top-left-radius: 10px;
+}
+
+QTableWidget QHeaderView::section:last {
+    border-top-right-radius: 10px;
+    border-right: none;
+}
+
+/* 表格单元格样式 */
+QTableWidget::item {
+    padding: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 表格行交替颜色 */
+QTableWidget::item:alternate {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* 表格选中行样式 - 优化后的橙色高亮 */
+QTableWidget::item:selected {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 rgba(255, 140, 70, 0.5),      /* 半透明深橙色 */
+        stop:1 rgba(255, 165, 100, 0.5));    /* 半透明金橙色 */
+    color: white;
+    font-weight: bold;
+}
+
+/* 表格悬停行样式 */
+QTableWidget::item:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* 表格滚动条样式 - 垂直滚动条 */
+QTableWidget QScrollBar:vertical {
+    background: rgba(255, 255, 255, 0.1);
+    width: 12px;
+    border-radius: 6px;
+    margin: 0px;
+}
+
+QTableWidget QScrollBar::handle:vertical {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 rgba(255, 140, 70, 0.6),
+        stop:1 rgba(255, 165, 100, 0.6));
+    border-radius: 6px;
+    min-height: 30px;
+}
+
+QTableWidget QScrollBar::handle:vertical:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 rgba(255, 140, 70, 0.8),
+        stop:1 rgba(255, 165, 100, 0.8));
+}
+
+QTableWidget QScrollBar::add-line:vertical,
+QTableWidget QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+QTableWidget QScrollBar::add-page:vertical,
+QTableWidget QScrollBar::sub-page:vertical {
+    background: none;
+}
+
+/* 水平滚动条 */
+QTableWidget QScrollBar:horizontal {
+    background: rgba(255, 255, 255, 0.1);
+    height: 12px;
+    border-radius: 6px;
+    margin: 0px;
+}
+
+QTableWidget QScrollBar::handle:horizontal {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(255, 140, 70, 0.6),
+        stop:1 rgba(255, 165, 100, 0.6));
+    border-radius: 6px;
+    min-width: 30px;
+}
+
+QTableWidget QScrollBar::handle:horizontal:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(255, 140, 70, 0.8),
+        stop:1 rgba(255, 165, 100, 0.8));
+}
+
+QTableWidget QScrollBar::add-line:horizontal,
+QTableWidget QScrollBar::sub-line:horizontal {
+    width: 0px;
+}
+
+QTableWidget QScrollBar::add-page:horizontal,
+QTableWidget QScrollBar::sub-page:horizontal {
+    background: none;
+}
+
+/* 表格角部件（水平和垂直滚动条交汇处） */
+QTableWidget QScrollBar::corner {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+}
+
+/* 按钮通用样式 - 玻璃质感 */
+QPushButton {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(255, 255, 255, 0.15),
+        stop:1 rgba(255, 255, 255, 0.08));
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 12px;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 20px;
+    min-height: 35px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+QPushButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(255, 255, 255, 0.25),
+        stop:1 rgba(255, 255, 255, 0.15));
+    border: 2px solid rgba(255, 255, 255, 0.9);
+}
+
+QPushButton:pressed {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(255, 255, 255, 0.08),
+        stop:1 rgba(255, 255, 255, 0.15));
+    border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+QPushButton:disabled {
+    background: rgba(200, 200, 200, 0.3);
+    border: 2px solid rgba(200, 200, 200, 0.5);
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* 绑定按钮特殊样式（主要操作按钮） */
+QPushButton#bindButton {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(255, 140, 70, 0.8),      /* 深橙色 */
+        stop:1 rgba(255, 100, 50, 0.8));     /* 活力橙 */
+    border: 2px solid rgba(255, 180, 120, 0.8);
+}
+
+QPushButton#bindButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(255, 150, 80, 0.9),
+        stop:1 rgba(255, 110, 60, 0.9));
+    border: 2px solid rgba(255, 190, 130, 1.0);
+}
+
+QPushButton#bindButton:pressed {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(255, 100, 50, 0.8),
+        stop:1 rgba(255, 140, 70, 0.8));
+}
+
+QPushButton#bindButton:disabled {
+    background: rgba(200, 200, 200, 0.3);
+    border: 2px solid rgba(200, 200, 200, 0.5);
+    color: rgba(255, 255, 255, 0.4);
+}
+

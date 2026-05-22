@@ -3,17 +3,19 @@
 #include <string>
 #include "VerificationCode.h"
 #include "Email.h"
+#include "Snowflake.h"
+#include "json.hpp"
 
-ServiceResult UserManager::registerUser(RegisterRequest& info)
+UserManager::UserManager(SqlManager* sql)
+    : sql_manager_(sql), snowflake_(1)
 {
-    SqlManager sql;
-    if (!sql.Init("192.168.5.39","hyt","Test@1234","hyt",3306)) {
-        printf("Database connection failed in registerUser.\n");
-        return ServiceResult::Error(ServiceCode::InternalError, "Database connection failed.");
-    }
 
+}
+
+ServiceResult UserManager::registerUser(RegisterRequest &info)
+{
     // 1. 检查用户是否已经存在
-    if(sql.userExists(info.username))
+    if(sql_manager_->userExists(info.username))
     {
         printf("数据库存在该账号，不可注册\n");
         return ServiceResult::Error(ServiceCode::AlreadyExists, "User already exists.");
@@ -35,38 +37,52 @@ ServiceResult UserManager::registerUser(RegisterRequest& info)
 
 ServiceResult UserManager::loginUser(LoginRequest& info)
 {
-    SqlManager sql;
-    if (!sql.Init("192.168.5.39","hyt","Test@1234","hyt",3306)) {
-        printf("Database connection failed in loginUser.\n");
-        return ServiceResult::Error(ServiceCode::InternalError, "Database connection failed.");
-    }
-    if(sql.queryUser(info.username,info.password))
+    printf("===== 登录请求开始 =====\n");
+    printf("[DEBUG] 接收到的用户名: %s\n", info.username.c_str());
+    printf("[DEBUG] 接收到的密码: %s (长度: %zu)\n", info.password.c_str(), info.password.length());
+    
+    int userId = -1;
+    
+    // 验证用户名和密码，并获取userId
+    if(sql_manager_->queryUser(info.username, info.password, userId))
     {
-        printf("数据库存在该用户，登陆成功");
-        return ServiceResult::OK("Login successful.");
+        printf("✅ 数据库验证成功！userId: %d\n", userId);
+        
+        // 生成新的Token
+        int64_t token = snowflake_.nextId();
+        printf("[DEBUG] Generated Token: %lld\n", (long long)token);
+        
+        // 将Token保存到数据库的users表中
+        std::string tokenStr = std::to_string(token);
+        if (!sql_manager_->updateUserToken(info.username, tokenStr)) {
+            printf("⚠️  Warning: Failed to save token to database\n");
+        }
+        
+        // 返回登录成功的结果
+        nlohmann::json data;
+        data["token"] = tokenStr;
+        data["userId"] = userId;
+        printf("===== 登录请求结束（成功）=====\n");
+        return ServiceResult::OK("Login successful", data);
     }
     else
     {
-        printf("登陆失败");
+        printf("❌ 登录失败！数据库中未找到匹配的用户名和密码\n");
+        printf("===== 登录请求结束（失败）=====\n");
         return ServiceResult::Error(ServiceCode::InvalidCredentials, "Invalid username or password.");
     }
 }
 
 ServiceResult UserManager::recoverPassword(UpdatePasswordRequest& info)
 {
-    SqlManager sql;
-    if (!sql.Init("192.168.5.39","hyt","Test@123478","hyt",3306)) {
-        printf("Database connection failed in recoverPassword.\n");
-        return ServiceResult::Error(ServiceCode::InternalError, "Database connection failed.");
-    }
-    if(sql.UpdatePassword(info.username,info.password))
+    if(sql_manager_->UpdatePassword(info.username, info.password))
     {
-        printf("修改成功");
+        printf("修改成功\n");
         return ServiceResult::OK("Password updated successfully.");
     }
     else
     {
-        printf("修改失败");
+        printf("修改失败\n");
         return ServiceResult::Error(ServiceCode::Failed, "Failed to update password.");
     }
 } 
@@ -80,14 +96,8 @@ ServiceResult UserManager::ForgotPassword(ForgetRequest &info)
         return ServiceResult::Error(ServiceCode::InvalidInput, "Invalid email format.");
     }
 
-    SqlManager sql;
-    if (!sql.Init("192.168.5.39","hyt","Test@1234","hyt",3306)) {
-        printf("Database connection failed in ForgotPassword.\n");
-        return ServiceResult::Error(ServiceCode::InternalError, "Database connection failed.");
-    }
-
     // 1. 检查用户是否存在
-    if(!sql.userExists(info.username))
+    if(!sql_manager_->userExists(info.username))
     {
         printf("该用户不存在，无法找回密码\n");
         return ServiceResult::Error(ServiceCode::NotFound, "User not found.");
@@ -107,34 +117,30 @@ ServiceResult UserManager::ForgotPassword(ForgetRequest &info)
 
 ServiceResult UserManager::RegistrationVerification(RegisterIdentifyRequest &info)
 {
-   EmailUtil a;
-   if(!a.isValidEmailFormat(info.username))
-   {
-    printf("邮箱格式不对");
-    return ServiceResult::Error(ServiceCode::InvalidInput, "Invalid email format.");
-   }
-  VerificationCodeManager manager;
-  if(!manager.verifyCode(info.username,info.identify))
-  {
-    printf("验证码失败");
-    return ServiceResult::Error(ServiceCode::InvalidCredentials, "Verification code is wrong.");
-  }
+    EmailUtil a;
+    if(!a.isValidEmailFormat(info.username))
+    {
+        printf("邮箱格式不对\n");
+        return ServiceResult::Error(ServiceCode::InvalidInput, "Invalid email format.");
+    }
+    
+    VerificationCodeManager manager;
+    if(!manager.verifyCode(info.username, info.identify))
+    {
+        printf("验证码失败\n");
+        return ServiceResult::Error(ServiceCode::InvalidCredentials, "Verification code is wrong.");
+    }
   
     // 验证码成功，继续执行数据库插入
-    printf("验证成功");
+    printf("验证成功\n");
 
-    SqlManager sql;
-    if (!sql.Init("192.168.5.39","hyt","Test@1234","hyt",3306)) {
-        printf("Database connection failed in RegistrationVerification.\n");
-        return ServiceResult::Error(ServiceCode::InternalError, "Database connection failed.");
-    }
-    if (sql.InsertUser(info.username, info.password)) {
-        printf("注册成功，用户已写入数据库");
+    if (sql_manager_->InsertUser(info.username, info.password)) {
+        printf("注册成功，用户已写入数据库\n");
         return ServiceResult::OK("User registered successfully.");
     }
     else
     {
-        printf("注册失败，写入数据库时发生错误");
+        printf("注册失败，写入数据库时发生错误\n");
         return ServiceResult::Error(ServiceCode::InternalError, "Failed to write user to database.");
     }
 }
@@ -152,13 +158,7 @@ ServiceResult UserManager::ForgotPasswordIdentify(ForgetRequestIdenty &info)
     printf("验证成功，正在修改密码...\n");
 
     // 2. 更新数据库中的密码
-    SqlManager sql;
-    if (!sql.Init("192.168.5.39","hyt","Test@1234","hyt",3306)) {
-        printf("Database connection failed in ForgotPasswordIdentify.\n");
-        return ServiceResult::Error(ServiceCode::InternalError, "Database connection failed.");
-    }
-
-    if (sql.UpdatePassword(info.username, info.newpassword)) {
+    if (sql_manager_->UpdatePassword(info.username, info.newpassword)) {
         printf("密码修改成功\n");
         return ServiceResult::OK("Password updated successfully.");
     }

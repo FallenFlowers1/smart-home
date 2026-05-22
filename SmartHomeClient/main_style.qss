@@ -1,0 +1,236 @@
+/* ========== 主窗口背景 - 温暖橙粉渐变 (对角线) ========== */
+QWidget#MainWidgetClass {
+    background: qlineargradient(
+        x1:0, y1:0, x2:1, y2:1,
+        stop:0 #FFCBA4,      /* 左上：温暖橙黄 */
+        stop:0.25 #FFB5A0,   /* 浅珊瑚橙 */
+        stop:0.5 #FFB5BA,    /* 珊瑚粉 */
+        stop:0.75 #FFAAC9,   /* 柔粉色 */
+        stop:1 #FFB5D9       /* 右下：粉紫色 */
+    );
+}
+
+/* ========== 确保子控件透明，能看到背景渐变 ========== */
+QStackedWidget#stackedWidget,
+QWidget#homePage,
+QWidget#profilePage {
+    background: transparent;
+}
+
+/* ========== 顶部温湿度信息栏 ========== */
+QWidget#topInfoWidget {
+    background: rgba(255, 255, 255, 0.75);
+    border: 2px solid rgba(123, 200, 232, 0.3);
+    border-radius: 12px;
+    padding: 10px;
+}
+
+QLabel#lblIndoorTemp, 
+QLabel#lblOutdoorTemp, 
+QLabel#lblHumidity {
+    background: transparent;
+    color: #4A4A6A;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* ========== 房间切换按钮栏 ========== */
+QWidget#tabBarWidget {
+    background: transparent;
+    border-radius: 10px;
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+QPushButton#btnBedroom,
+QPushButton#btnKitchen,
+QPushButton#btnBathRoom,
+QPushButton#btnLivingRoom {
+    border: none;
+    padding: 10px;
+    font-size: 15px;
+    font-weight: 600;                                        /* 加粗字体 */
+    color: rgba(255, 255, 255, 0.75);
+    background: transparent;
+    border-radius: 8px;
+}
+
+QPushButton#btnBedroom:checked,
+QPushButton#btnKitchen:checked,
+QPushButton#btnBathRoom:checked,
+QPushButton#btnLivingRoom:checked {
+    color: white;                                           /* 纯白文字 */
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 rgba(255, 150, 120, 0.4),                    /* 橙色半透明 */
+        stop:1 rgba(255, 180, 217, 0.4));                   /* 粉色半透明 */
+    border-bottom: 3px solid qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 #FF8C69,                                      /* 珊瑚橙 */
+        stop:0.5 #FF9999,                                    /* 珊瑚粉 */
+        stop:1 #FFB5D9);                                     /* 粉紫色 */
+    text-shadow: 0 0 12px rgba(255, 150, 120, 0.8),         /* 橙色外发光 */
+                 0 0 6px rgba(255, 180, 217, 0.6);          /* 粉色内发光 */
+}
+
+QPushButton#btnBedroom:hover,
+QPushButton#btnKitchen:hover,
+QPushButton#btnBathRoom:hover,
+QPushButton#btnLivingRoom:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.95);
+}
+
+/* 添加房间按钮 */
+QToolButton#btnAddRoom {
+    background: rgba(255, 255, 255, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 17px;  /* 圆形 */
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+QToolButton#btnAddRoom:hover {
+    background: rgba(255, 255, 255, 0.5);
+    border: 2px solid white;
+}
+
+QToolButton#btnAddRoom:pressed {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+/* ========== 滚动区域 ========== */
+QScrollArea {
+    border: none;
+    background: transparent;
+}
+
+QWidget#scrollAreaWidgetContents {
+    background: transparent;
+}
+
+/* 房间滚动区域 */
+QScrollArea#roomScrollArea {
+    background: transparent;
+    border: none;
+}
+
+QScrollArea#roomScrollArea > QWidget {
+    background: transparent;
+}
+
+/* 滚动条样式 */
+QScrollArea#roomScrollArea QScrollBar:horizontal {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+QScrollArea#roomScrollArea QScrollBar::handle:horizontal {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+    min-width: 30px;
+}
+
+QScrollArea#roomScrollArea QScrollBar::handle:horizontal:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* ========== 底部导航栏 ========== */
+QWidget#navBar {
+    background: transparent;
+    border-top: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 12px 12px 0px 0px;
+}
+
+QToolButton#btnHome,
+QToolButton#btnProfile {
+    background-color: transparent;
+    background: none;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+    border: none;
+    border-radius: 12px;
+    padding: 5px;
+}
+
+QToolButton#btnHome:checked,
+QToolButton#btnProfile:checked {
+    color: white;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+        stop:0 rgba(255, 150, 120, 0.7),     /* 珊瑚橙 */
+        stop:1 rgba(255, 180, 217, 0.7));    /* 粉紫色 */
+    font-weight: bold;
+}
+
+QToolButton#btnHome:hover:!checked,
+QToolButton#btnProfile:hover:!checked {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+QToolButton#btnHome:pressed:!checked,
+QToolButton#btnProfile:pressed:!checked {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* ========== 我的页面 ========== */
+QWidget#profilePage {
+    background: transparent;
+}
+
+/* 我的页面卡片按钮样式 - 仿设备卡片立体效果 */
+
+QPushButton#btnUserManagement,
+QPushButton#btnDeleteAccount,
+QPushButton#btnUserLogout,
+QPushButton#btnFingerprintManagement,
+QPushButton#btnFaceRecognitionManagement {
+    /* 透明玻璃质感背景 */
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(255, 255, 255, 0.15),      /* 顶部稍亮 */
+        stop:1 rgba(255, 255, 255, 0.08));     /* 底部稍暗，形成立体感 */
+    
+    /* 白色半透明边框 */
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 16px;
+    
+    /* 文字样式 */
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: left;
+    padding-left: 20px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    
+    /* 文字阴影增强立体感 */
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+QPushButton#btnUserManagement:hover,
+QPushButton#btnDeleteAccount:hover,
+QPushButton#btnUserLogout:hover,
+QPushButton#btnFingerprintManagement:hover,
+QPushButton#btnFaceRecognitionManagement:hover {
+    /* 悬停时更明显的背景 */
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(255, 255, 255, 0.25),      /* 顶部更亮 */
+        stop:1 rgba(255, 255, 255, 0.15));     /* 底部稍暗 */
+    
+    /* 悬停时边框更亮 */
+    border: 2px solid rgba(255, 255, 255, 0.9);
+}
+
+QPushButton#btnUserManagement:pressed,
+QPushButton#btnDeleteAccount:pressed,
+QPushButton#btnUserLogout:pressed,
+QPushButton#btnFingerprintManagement:pressed,
+QPushButton#btnFaceRecognitionManagement:pressed {
+    /* 按下时反向渐变，模拟被压下的效果 */
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(255, 255, 255, 0.1),       /* 顶部变暗 */
+        stop:1 rgba(255, 255, 255, 0.2));      /* 底部稍亮 */
+    
+    /* 按下时边框稍暗 */
+    border: 2px solid rgba(255, 255, 255, 0.7);
+}
